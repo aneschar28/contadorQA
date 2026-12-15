@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trainers Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="page-header">
+      <div class="title-row">
+        <span class="doc-icon" aria-hidden="true">📋</span>
+        <h1>QA Tracker</h1>
+      </div>
+      <p class="subtitle">
+        Daily log of the team's activities and time spent. Click a day on the calendar to see the details.
+      </p>
+    </header>
+
+    <!-- KPI Cards Row -->
+    <section class="kpi-grid" aria-label="Activity summary">
+      <article class="kpi-card accent-blue">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Zendesk</div>
+        <div class="kpi-time">🕒 0m</div>
+      </article>
+
+      <article class="kpi-card accent-pink">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Calls</div>
+        <div class="kpi-time">🕒 0m</div>
+      </article>
+
+      <article class="kpi-card accent-purple">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Feedback provided</div>
+        <div class="kpi-time">🕒 0m</div>
+      </article>
+
+      <article class="kpi-card accent-teal">
+        <div class="kpi-value">2</div>
+        <div class="kpi-label">Meeting attended</div>
+        <div class="kpi-time">🕒 2h</div>
+      </article>
+
+      <article class="kpi-card accent-amber">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">Email request</div>
+        <div class="kpi-time">🕒 3h</div>
+      </article>
+
+      <article class="kpi-card accent-rose">
+        <div class="kpi-value">0</div>
+        <div class="kpi-label">Trends</div>
+        <div class="kpi-time">🕒 0m</div>
+      </article>
+
+    </section>
+
+    <!-- Trainer Filter -->
+    <div class="filter-bar">
+      <label for="trainer-select">Trainer:</label>
+      <div class="select-wrapper">
+        <select id="trainer-select" class="input-control select-control">
+          <option value="Salome">Salome</option>
+          <option value="Mariana">Mariana</option>
+          <option value="Paula">Paula</option>
+          <option value="Franky">Franky</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Monthly Calendar -->
+      
+      <div>
+        <div id="calendar"></div>
+      </div>
+
+      <!-- Right Column: Day Details & Log Form -->
+      <aside class="panel details-panel" aria-label="Selected day details and activity logger">
+        
+        <div class="day-header">
+          <h2 class="selected-date">December 11, 2026</h2>
+          <p class="busy-meta">🕒 Busy time: <strong>5h</strong> · 3 tasks</p>
+        </div>
+
+        <!-- 24h Timeline Bar -->
+        <div class="timeline-wrapper">
+          <div class="timeline-track">
+            <!-- 14:00 - 16:00 (2h) ~ 58.3% to 66.7% -->
+            <span class="timeline-seg seg-teal" style="left: 58.33%; width: 8.33%;" title="New hires (14:00-16:00)"></span>
+            <!-- 17:00 - 20:00 (3h) ~ 70.8% to 83.3% -->
+            <span class="timeline-seg seg-amber" style="left: 70.83%; width: 12.5%;" title="Floor support (17:00-20:00)"></span>
+          </div>
+          <div class="timeline-labels">
+            <span>7am</span>
+            <span>10am</span>
+            <span>2pm</span>
+            <span>6pm</span>
+            <span>9pm</span>
+          </div>
+        </div>
+
+        <!-- Activity Cards -->
+        <div class="activity-list">
+          <div class="activity-card border-teal">
+            <div class="activity-top">
+              <div>
+                <div class="activity-title">New hires × 1</div>
+                <div class="activity-meta">Carlos · 14:00–16:00 · 2h</div>
+              </div>
+              <button type="button" class="dismiss-btn" aria-label="Remove activity">&times;</button>
+            </div>
+            <p class="activity-desc">Training new hires about the Reships and No charge orders.</p>
+          </div>
+
+          <div class="activity-card border-teal">
+            <div class="activity-top">
+              <div>
+                <div class="activity-title">New hires × 1</div>
+                <div class="activity-meta">Carlos · 14:00–15:00 · 1h</div>
+              </div>
+              <button type="button" class="dismiss-btn" aria-label="Remove activity">&times;</button>
+            </div>
+            <p class="activity-desc">Providing Reships and No charge orders, Policies.</p>
+          </div>
+
+          <div class="activity-card border-amber">
+            <div class="activity-top">
+              <div>
+                <div class="activity-title">Floor support × 1</div>
+                <div class="activity-meta">Carlos · 17:00–20:00 · 3h</div>
+              </div>
+              <button type="button" class="dismiss-btn" aria-label="Remove activity">&times;</button>
+            </div>
+            <p class="activity-desc">Floor support helping with the agents doubts</p>
+          </div>
+        </div>
+
+        <!-- Log an Activity Form -->
+        <form class="log-form" onsubmit="event.preventDefault();">
+          <h3 class="form-heading">
+            <span class="plus-icon">+</span> Log an activity
+          </h3>
+
+          <div class="form-group">
+            <input
+              type="text"
+              class="input-control"
+              aria-label="Trainer name"
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="select-wrapper">
+              <select class="input-control select-control" aria-label="Activity type">
+                <option value="Zendesk" selected>Zendesk</option>
+                <option value="Calls">Calls</option>
+                <option value="Feedback provided">Feedback provided</option>
+                <option value="Meeting attended">Meeting attended</option>
+                <option value="Email request">Email request</option>
+                <option value="Trends">Trends</option>
+                
+              </select>
+            </div>
+            <input
+              type="number"
+              min="1"
+              value="1"
+              class="input-control"
+              aria-label="Quantity"
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group no-margin">
+              <label class="field-label">Start</label>
+              <div class="input-with-icon">
+                <input type="text" value="09:00 AM" class="input-control" aria-label="Start time" />
+                <span class="input-suffix" aria-hidden="true">🕒</span>
+              </div>
+            </div>
+
+            <div class="form-group no-margin">
+              <label class="field-label">End</label>
+              <div class="input-with-icon">
+                <input type="text" value="10:00 AM" class="input-control" aria-label="End time" />
+                <span class="input-suffix" aria-hidden="true">🕒</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">Duration: 1h</label>
+            <textarea
+              rows="3"
+              class="input-control textarea-control"
+              placeholder="Details (optional): e.g. coaching Laura on chat tone"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="save-btn">Save</button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+  <script src="code.js"></script>
+    
+
+</body>
+</html>
